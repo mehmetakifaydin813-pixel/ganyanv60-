@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GANYAN V60 • V-MASTER PRO MAX</title>
+
+  <!-- Stil dosyası -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google AdSense (KENDİ CLIENT ID'İNİ YAZ) -->
+  <script async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=CA-XXXX"
+          crossorigin="anonymous"></script>
+
+  <style>
+    /* ÜST BANNER (senin görselin) */
+    .banner-wrapper {
+      display: block;
+      margin: 16px auto;
+      max-width: 1200px;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .banner-wrapper {
+        margin: 12px 10px;
+      }
+      .banner-img {
+        border-radius: 10px;
+      }
+    }
+
+    /* Mobil sabit alt bar – sadece telefon/tablet */
+    .ad-fixed-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #0f172a;
+      padding: 8px 0;
+      border-top: 2px solid #334155;
+      text-align: center;
+      z-index: 99999;
+    }
+
+    .ad-fixed-bottom a {
+      color: #38bdf8;
+      font-weight: bold;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    @media (min-width: 800px) {
+      .ad-fixed-bottom {
+        display: none;
+      }
+    }
+
+    /* Sağ sabit yan AdSense reklam – sadece masaüstü */
+    .side-ad {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 160px;
+      z-index: 9999;
+    }
+
+    @media (max-width: 1024px) {
+      .side-ad {
+        display: none;
+      }
+    }
+
+    .ad-box {
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- ÜST BAR -->
+    <header class="topbar">
+      <h1>GANYAN V60 • V-MASTER PRO MAX</h1>
+
+      <div class="top-select-area">
+        <label for="citySelect">Şehir / Tarih</label>
+        <select id="citySelect"></select>
+
+        <button id="refreshBtn" class="refresh-btn">
+          🔄 Verileri Güncelle
+        </button>
+      </div>
+    </header>
+
+    <!-- ÜST BANNER: senin görselin + özel link -->
+    <a href="https://aty.tc/cWRbB" target="_blank" rel="noopener" class="banner-wrapper">
+      <img
+        src="/atyarişicom.png"
+        alt="ATYARISI.COM – iPhone 17 kampanyası"
+        class="banner-img"
+      />
+    </a>
+
+    <!-- ANA GRID -->
+    <div class="main-grid">
+      <!-- SOL PANEL: KOŞULAR -->
+      <section class="race-panel">
+        <div class="race-panel-header">
+          <span>Koşular</span>
+          <span class="pill pill-soft">Günlük &amp; 1 Hafta İleri</span>
+        </div>
+
+        <ul id="raceList" class="race-list">
+          <!-- app.js dolduruyor -->
+        </ul>
+      </section>
+
+      <!-- ORTA PANEL: TABLO -->
+      <section class="table-panel">
+        <!-- LOADING / ERROR MESAJLARI -->
+        <div id="loadingState" class="loading">
+          Veriler yükleniyor...
+        </div>
+        <div id="errorState" class="error"></div>
+
+        <!-- YARIŞ BAŞLIK -->
+        <div class="race-header">
+          <h2 id="raceTitle">Yarış seçilmedi</h2>
+          <p id="raceMeta"></p>
+
+          <div class="race-pills">
+            <span class="pill pill-soft">Form • GNY • AGF • AI</span>
+          </div>
+        </div>
+
+        <!-- TABLO -->
+        <div class="table-wrapper">
+          <table id="horseTable">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>At</th>
+                <th>Ekipman</th>
+                <th>Son10</th>
+                <th>GNY</th>
+                <th>AGF</th>
+                <th>AI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- app.js dolduruyor -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SAĞ PANEL: AI ÖZET + ADSENSE -->
+      <aside class="ai-panel">
+        <h3>AI Tahmin Özeti</h3>
+
+        <ul id="aiSummaryList" class="ai-summary">
+          <!-- app.js BANKO / FAVORİ / SÜRPRİZ / BOMBA yazıyor -->
+        </ul>
+
+        <!-- AI PANEL ALTINDA ADSENSE RECTANGLE -->
+        <div class="ad-box">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="CA-XXXX"
+               data-ad-slot="1111111111"
+               data-ad-format="rectangle"
+               data-full-width-responsive="true"></ins>
+        </div>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+
+        <!-- İleride AGF grafiği için alan -->
+        <div class="chart-section">
+          <h4>AGF Dağılımı (İsteğe bağlı)</h4>
+          <canvas id="agfChart"></canvas>
+          <p class="chart-hint">
+            Şu an tablo ve AI aktif. Grafik ileride eklenebilir.
+          </p>
+          <div class="chart-legend" id="agfLegend"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MOBİL ALT SABİT BANNER (senin özel linkin) -->
+  <div class="ad-fixed-bottom">
+    <a href="https://aty.tc/cWRbB" target="_blank" rel="noopener">
+      📌 Özel Yarış Linki: atY.tc/cWRbB
+    </a>
+  </div>
+
+  <!-- SAĞ SABİT YAN ADSENSE REKLAM (DESKTOP) -->
+  <div class="side-ad">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="CA-XXXX"
+         data-ad-slot="2222222222"
+         data-ad-format="auto"
+         data-full-width-responsive="false"></ins>
+  </div>
+  <script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+
+  <!-- JS -->
+  <script src="app.js"></script>
+</body>
+</html>
